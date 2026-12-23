@@ -1,0 +1,27 @@
+-- ============================================================================
+-- Project 2: Power BI DAX Measures for Bank Loan Credit Risk Dashboard
+-- ============================================================================
+
+Total Applications = COUNTROWS(credit_risk_scored)
+
+Total Loan Exposure = SUM(credit_risk_scored[loan_amnt])
+
+Avg Loan Amount = AVERAGE(credit_risk_scored[loan_amnt])
+
+Total Defaults = SUM(credit_risk_scored[loan_status])
+
+Default Rate % = DIVIDE([Total Defaults], [Total Applications], 0)
+
+Avg Interest Rate % = AVERAGE(credit_risk_scored[loan_int_rate]) / 100
+
+High Risk Applications =
+CALCULATE(
+    COUNTROWS(credit_risk_scored),
+    credit_risk_scored[predicted_risk_tier] = "High Risk (60%+)"
+)
+
+Defaulted Exposure =
+CALCULATE(
+    SUM(credit_risk_scored[loan_amnt]),
+    credit_risk_scored[loan_status] = 1
+)
